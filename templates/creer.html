@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Nouvelle annonce{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Nouvelle annonce</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+<div class="mb-3">
+<label class="form-label">Titre</label>
+<input
+type="text"
+name="titre"
+class="form-control"
+required>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Prix</label>
+<input
+type="text"
+name="prix"
+class="form-control"
+required>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Catégorie</label>
+
+<select
+name="categorie"
+class="form-select">
+
+<option>Mobilier</option>
+<option>Matériel médical</option>
+<option>Informatique</option>
+<option>Autre</option>
+
+</select>
+
+</div>
+
+<div class="mb-3">
+
+<label>Description</label>
+
+<textarea
+name="description"
+class="form-control"
+rows="4"></textarea>
+
+</div>
+
+<div class="mb-3">
+
+<label>État</label>
+
+<select
+name="etat"
+class="form-select">
+
+<option>Neuf</option>
+<option>Très bon état</option>
+<option>Bon état</option>
+<option>À réparer</option>
+
+</select>
+
+</div>
+
+<div class="mb-3">
+
+<label>Disponibilité</label>
+
+<select
+name="disponibilite"
+class="form-select">
+
+<option>Disponible</option>
+<option>Réservé</option>
+<option>Retiré</option>
+
+</select>
+
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Photo</label>
+
+    <input
+        type="file"
+        name="photo"
+        class="form-control"
+        accept="image/*">
+</div>
+
+<button
+class="btn btn-dark">
+
+Publier l'annonce
+
+</button>
+
+</form>
+
+{% endblock %}

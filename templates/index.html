@@ -1,0 +1,332 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+Accueil
+{% endblock %}
+
+
+
+{% block content %}
+
+
+
+<h1 class="mb-4">
+    Marketplace de revente interne
+</h1>
+
+
+
+
+<p class="text-muted">
+
+Bienvenue {{ session["clinique"] }} 👋
+
+</p>
+
+
+
+
+
+<form method="GET"
+class="card shadow-sm p-3 mb-4">
+
+
+
+<div class="row g-2 align-items-end">
+
+
+
+<div class="col-md-4">
+
+
+<label class="form-label">
+
+Rechercher
+
+</label>
+
+
+<input
+type="text"
+class="form-control"
+name="recherche"
+placeholder="Ex : fauteuil, ECG..."
+value="{{ recherche }}">
+
+
+</div>
+
+
+
+
+
+<div class="col-md-2">
+
+
+<label class="form-label">
+
+Catégorie
+
+</label>
+
+
+<select class="form-select"
+name="categorie">
+
+
+<option value="">
+Toutes
+</option>
+
+
+<option value="Mobilier"
+{% if categorie=="Mobilier" %}selected{% endif %}>
+Mobilier
+</option>
+
+
+<option value="Matériel médical"
+{% if categorie=="Matériel médical" %}selected{% endif %}>
+Matériel médical
+</option>
+
+
+<option value="Informatique"
+{% if categorie=="Informatique" %}selected{% endif %}>
+Informatique
+</option>
+
+
+<option value="Autre"
+{% if categorie=="Autre" %}selected{% endif %}>
+Autre
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+<div class="col-md-2">
+
+
+<label class="form-label">
+
+Disponibilité
+
+</label>
+
+
+<select class="form-select"
+name="disponibilite">
+
+
+<option value="">
+Toutes
+</option>
+
+
+<option value="Disponible"
+{% if disponibilite=="Disponible" %}selected{% endif %}>
+Disponible
+</option>
+
+
+<option value="Réservé"
+{% if disponibilite=="Réservé" %}selected{% endif %}>
+Réservé
+</option>
+
+
+<option value="Retiré"
+{% if disponibilite=="Retiré" %}selected{% endif %}>
+Retiré
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+
+<div class="col-md-2 d-grid">
+
+
+<button class="btn btn-dark">
+
+🔍 Rechercher
+
+</button>
+
+
+</div>
+
+
+
+<div class="col-md-2 d-grid">
+
+
+<a href="/"
+class="btn btn-outline-secondary">
+
+Réinitialiser
+
+</a>
+
+
+</div>
+
+
+
+</div>
+
+
+</form>
+
+
+
+
+
+<div class="row">
+
+
+
+{% for annonce in annonces %}
+
+
+<div class="col-md-4 mb-4">
+
+
+
+<div class="card shadow">
+
+
+
+{% if annonce.photo %}
+
+
+<img src="{{ url_for('static', filename='uploads/' + annonce.photo) }}"
+class="card-img-top"
+style="height:220px; object-fit:cover;">
+
+
+
+{% else %}
+
+
+<img src="https://placehold.co/600x400?text=Pas+de+photo"
+class="card-img-top">
+
+
+{% endif %}
+
+
+
+
+
+<div class="card-body">
+
+
+<h5>
+
+{{ annonce.titre }}
+
+</h5>
+
+
+
+<h5 class="text-success">
+
+{{ annonce.prix }} €
+
+</h5>
+
+
+
+<p>
+
+<b>Catégorie :</b>
+
+{{ annonce.categorie }}
+
+</p>
+
+
+
+<p>
+
+<b>Clinique :</b>
+
+{{ annonce.clinique }}
+
+</p>
+
+
+
+<span class="badge bg-success">
+
+{{ annonce.disponibilite }}
+
+</span>
+
+
+
+
+<br><br>
+
+
+
+<a href="/annonce/{{ annonce.id }}"
+class="btn btn-dark">
+
+Voir l'annonce
+
+</a>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+
+
+{% if annonces|length == 0 %}
+
+
+<div class="alert alert-info">
+
+Aucune annonce pour le moment.
+
+</div>
+
+
+{% endif %}
+
+
+
+
+{% endblock %}

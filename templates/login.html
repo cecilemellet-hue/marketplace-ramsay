@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+Connexion
+{% endblock %}
+
+
+
+{% block content %}
+
+
+
+<div class="row justify-content-center">
+
+
+<div class="col-md-5">
+
+
+<div class="card shadow">
+
+
+<div class="card-body p-5">
+
+
+<h2 class="text-center mb-4">
+
+    Marketplace interne
+
+</h2>
+
+
+
+<p class="text-center text-muted">
+
+    Connectez-vous avec votre clinique
+
+</p>
+
+
+
+{% if erreur %}
+
+
+<div class="alert alert-danger">
+
+    {{ erreur }}
+
+</div>
+
+
+{% endif %}
+
+
+
+
+<form method="POST">
+
+
+
+<div class="mb-3">
+
+
+<label class="form-label">
+
+Identifiant clinique
+
+</label>
+
+
+<input
+type="text"
+class="form-control"
+name="identifiant"
+placeholder="Ex : sport"
+required>
+
+
+</div>
+
+
+
+
+<div class="mb-4">
+
+
+<label class="form-label">
+
+Mot de passe
+
+</label>
+
+
+<input
+type="password"
+class="form-control"
+name="mot_de_passe"
+required>
+
+
+</div>
+
+
+
+
+<button class="btn btn-dark w-100">
+
+
+Se connecter
+
+
+</button>
+
+
+
+</form>
+
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+{% endblock %}

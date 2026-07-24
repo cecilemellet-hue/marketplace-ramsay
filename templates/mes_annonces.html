@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+Mes annonces
+{% endblock %}
+
+
+
+{% block content %}
+
+
+<h1 class="mb-4">
+    Mes annonces
+</h1>
+
+
+<p class="text-muted">
+    Annonces publiées par {{ session["clinique"] }}
+</p>
+
+
+
+
+<form method="GET"
+class="card shadow-sm p-3 mb-4">
+
+
+<div class="row align-items-end">
+
+
+<div class="col-md-4">
+
+
+<label class="form-label">
+Disponibilité
+</label>
+
+
+<select class="form-select"
+name="disponibilite">
+
+
+<option value="">
+Toutes
+</option>
+
+
+<option value="Disponible"
+{% if disponibilite=="Disponible" %}selected{% endif %}>
+Disponible
+</option>
+
+
+<option value="Réservé"
+{% if disponibilite=="Réservé" %}selected{% endif %}>
+Réservé
+</option>
+
+
+<option value="Retiré"
+{% if disponibilite=="Retiré" %}selected{% endif %}>
+Retiré
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+<div class="col-md-2">
+
+
+<button class="btn btn-dark">
+
+Filtrer
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+</form>
+
+
+
+
+
+<div class="row">
+
+
+{% for annonce in annonces %}
+
+
+<div class="col-md-4 mb-4">
+
+
+<div class="card shadow">
+
+
+
+{% if annonce.photo %}
+
+<img src="{{ url_for('static', filename='uploads/' + annonce.photo) }}"
+class="card-img-top"
+style="height:220px;object-fit:cover;">
+
+
+{% endif %}
+
+
+
+
+<div class="card-body">
+
+
+<h5>
+{{ annonce.titre }}
+</h5>
+
+
+<h5 class="text-success">
+{{ annonce.prix }} €
+</h5>
+
+
+
+<p>
+<b>Disponibilité :</b>
+{{ annonce.disponibilite }}
+</p>
+
+
+{% if annonce.disponibilite == "Réservé" %}
+
+<p class="text-danger">
+
+Réservé par :
+{{ annonce.reserve_par }}
+
+</p>
+
+{% endif %}
+
+
+
+<a href="/annonce/{{ annonce.id }}"
+class="btn btn-dark">
+
+Voir
+
+</a>
+
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+{% endfor %}
+
+
+</div>
+
+
+
+
+
+{% if annonces|length == 0 %}
+
+
+<div class="alert alert-info">
+
+Aucune annonce trouvée.
+
+</div>
+
+
+{% endif %}
+
+
+
+{% endblock %}
