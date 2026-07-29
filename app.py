@@ -290,9 +290,10 @@ def modifier(id):
 def supprimer(id):
 
     conn = sqlite3.connect("database.db")
+    conn.row_factory = sqlite3.Row
     cursor = conn.cursor()
 
-
+    # Récupérer l'annonce
     cursor.execute(
         "SELECT photo, clinique FROM annonces WHERE id = ?",
         (id,)
@@ -300,34 +301,37 @@ def supprimer(id):
 
     annonce = cursor.fetchone()
 
-    if annonce["clinique"] != session["clinique"]:
+    # Vérifier que l'annonce existe
+    if annonce is None:
+        conn.close()
         return redirect("/")
 
-    if annonce and annonce[0]:
+    # Vérifier que la clinique connectée est bien propriétaire
+    if annonce["clinique"] != session["clinique"]:
+        conn.close()
+        return redirect("/")
+
+    # Supprimer la photo si elle existe
+    if annonce["photo"]:
 
         chemin_photo = os.path.join(
             app.config["UPLOAD_FOLDER"],
-            annonce[0]
+            annonce["photo"]
         )
 
         if os.path.exists(chemin_photo):
             os.remove(chemin_photo)
 
-
-
+    # Supprimer l'annonce
     cursor.execute(
-        "DELETE FROM annonces WHERE id=?",
+        "DELETE FROM annonces WHERE id = ?",
         (id,)
     )
-
 
     conn.commit()
     conn.close()
 
-
     return redirect("/")
-
-
 
 # =========================
 # Réserver
